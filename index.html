@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANGNA IMPACT S.I.S. | Conseil Comptable, Fiscal &amp; Impact Sociétal au Luxembourg</title>
+  <meta name="description" content="TANGNA IMPACT S.I.S. (Agrément ministériel n° 2026-07) accompagne les sociétés, entrepreneurs, ASBL et particuliers au Luxembourg : comptabilité Lux GAAP, fiscalité et TVA, création d'entreprise, digitalisation RGPD et innovation sociale Voix Invisibles™." />
+
+  <!-- Geometric sans font matching the brand identity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A2472',
+              deep: '#06174B',
+              soft: '#163799',
+            },
+            gold: {
+              DEFAULT: '#F4B853',
+              hover: '#F7C670',
+              subtle: '#FDF4E3',
+            },
+            paper: {
+              DEFAULT: '#FFFFFF',
+              cool: '#F6F8FC',
+              warm: '#FAF7F0',
+            },
+            ink: '#0F172A',
+            muted: '#475569',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/img/logo-tangna.png" />
+
+  <!-- GSAP & ScrollTrigger + Lucide Icons -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-navy selection:text-white">
+
+  <!-- Skip link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-navy focus:text-white focus:px-4 focus:py-2.5 focus:rounded-md focus:font-semibold">
+    Aller au contenu principal
+  </a>
+
+  <!-- Header (Overlaid inside top of Hero, transitions to sticky white bar on scroll) -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <!-- Brand -->
+      <a href="#accueil" class="flex items-center gap-3 shrink-0 group" aria-label="TANGNA IMPACT S.I.S., Accueil">
+        <span class="brand-mark-wrap transition-transform duration-200 group-hover:scale-105">
+          <img
+            src="assets/img/logo-tangna.png"
+            alt="Logo éléphant Tangna Impact S.I.S."
+            width="36"
+            height="30"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="brand-title font-bold tracking-tight text-base transition-colors">TANGNA IMPACT</span>
+          <span class="brand-sub text-[0.72rem] font-medium transition-colors">S.I.S. | Luxembourg</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-7">
+        <a href="#pourquoi" class="nav-link">À propos</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#tarification" class="nav-link">Tarification S.I.S.</a>
+        <a href="#voix-invisibles" class="nav-link">Voix Invisibles™</a>
+      </nav>
+
+      <!-- Desktop Right Action -->
+      <div class="hidden lg:flex items-center gap-5">
+        <a href="#contact" class="header-cta">Passez à l'impact</a>
+      </div>
+
+      <!-- Mobile / Tablet Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="mobile-toggle lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Ouvrir le menu"
+      >
+        <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+        <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+      </button>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-xl">
+      <nav aria-label="Navigation mobile" class="page-shell py-5 flex flex-col gap-1">
+        <a href="#pourquoi" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">À propos</a>
+        <a href="#services" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Services</a>
+        <a href="#tarification" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Tarification S.I.S.</a>
+        <a href="#voix-invisibles" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Voix Invisibles™</a>
+        <div class="pt-3 mt-2 border-t border-slate-100">
+          <a href="#contact" class="ts-button w-full">Passez à l'impact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- SECTION 1: FRAMED FULL-BLEED BACKGROUND HERO WITH CENTERED TEXT (Zero decorative dots) -->
+    <section id="accueil" class="hero-frame-outer">
+      <div class="hero-stage">
+        <img
+          src="assets/img/hero-accounting.jpg"
+          alt="Bureau d'expertise comptable et fiscale au Luxembourg avec bilans financiers, calculatrice et lumière naturelle"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          class="hero-bg-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- Top spacer for integrated header -->
+        <div class="h-20 shrink-0" aria-hidden="true"></div>
+
+        <!-- Centered Hero Copy -->
+        <div class="hero-copy-wrap relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-12 text-center space-y-6">
+          <p data-gsap="hero-item" class="text-gold text-xs sm:text-sm font-semibold tracking-wide">
+            Société d'Impact Sociétal au Luxembourg | Agrément ministériel n° 2026-07
+          </p>
+
+          <h1 data-gsap="hero-item" class="heading-balance text-3xl sm:text-5xl lg:text-[3.3rem] font-bold text-white leading-[1.13]">
+            L'expertise comptable et fiscale au service de votre impact
+          </h1>
+
+          <p data-gsap="hero-item" class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
+            Nous accompagnons les sociétés, les indépendants, les associations et les porteurs de projets de la création à la digitalisation, avec un mécanisme de tarification préférentielle accessible.
+          </p>
+
+          <div data-gsap="hero-item" class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <a href="#contact" class="ts-button ts-button--gold">
+              <span>Passez à l'impact</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#services" class="btn-ghost-hero">
+              <span>Découvrir nos services</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom subtle coordinates bar inside Hero -->
+        <div class="relative z-10 border-t border-white/20 bg-slate-950/25 backdrop-blur-[3px]">
+          <div class="page-shell py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-2 text-xs sm:text-sm text-white/85">
+            <span>Grand-Duché de Luxembourg</span>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5">
+              <a href="tel:+352621529992" class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i>
+                <span>+352 621 529 992</span>
+              </a>
+              <a href="mailto:contact@tg-impact.lu" class="inline-flex items-center gap-2 hover:text-gold transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i>
+                <span>contact@tg-impact.lu</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: L'ORIGINE & L'ENGAGEMENT (Pourquoi Tangna Impact S.I.S. ?) -->
+    <section id="pourquoi" class="py-16 sm:py-20 lg:py-24 bg-paper-warm border-b border-slate-200/70">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <div class="lg:col-span-7 space-y-5" data-gsap="reveal">
+            <h2 class="heading-balance text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight">
+              Pourquoi Tangna Impact S.I.S. ?
+            </h2>
+            <p class="text-base sm:text-lg text-ink leading-relaxed prose-measure">
+              <strong>Tangna signifie « un rayon de soleil ».</strong> Ancré dans un héritage familial et culturel, ce nom symbolise la lumière, l'espoir et la volonté d'agir positivement.
+            </p>
+            <p class="text-base text-muted leading-relaxed prose-measure">
+              Associé au mot « Impact », il traduit notre ambition : mettre une expertise comptable, fiscale et administrative rigoureuse au service des initiatives entrepreneuriales et contribuer à une transformation économique et sociétale durable au Grand-Duché de Luxembourg.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5" data-gsap="reveal">
+            <div class="bg-navy text-white rounded-lg p-7 sm:p-9 shadow-xl">
+              <div class="w-10 h-0.5 bg-gold mb-6"></div>
+              <blockquote class="text-lg sm:text-xl font-semibold leading-relaxed text-white">
+                « L'expertise au service de votre réussite, l'impact humain au cœur de notre engagement. »
+              </blockquote>
+              <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between gap-4 text-xs sm:text-sm text-white/80">
+                <span>TANGNA IMPACT S.I.S.</span>
+                <span class="text-gold font-medium">Agrément n° 2026-07</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NOS SERVICES EN ARC SOLAIRE + MODAL DÉTAIL -->
+    <section id="services" class="py-16 sm:py-20 lg:py-28 bg-white">
+      <div class="page-shell">
+
+        <!-- Centered Editorial Intro -->
+        <div class="max-w-2xl mx-auto text-center space-y-3 mb-8 lg:mb-4" data-gsap="reveal">
+          <h2 class="heading-balance text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight">
+            Nos pôles d'expertise
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            De la création de votre structure à sa digitalisation : cliquez sur un pôle pour afficher le détail complet des prestations.
+          </p>
+        </div>
+
+        <!-- Desktop Solar Arc SVG Trajectory (Tangna = un rayon de soleil) -->
+        <div class="hidden lg:block relative -mb-8 pointer-events-none" aria-hidden="true" data-gsap="reveal">
+          <svg viewBox="0 0 1120 150" class="w-full h-auto overflow-visible">
+            <path
+              d="M 40 132 Q 560 -22 1080 132"
+              fill="none"
+              stroke="#CBD5E1"
+              stroke-width="1.5"
+            />
+            <g id="arc-sun" transform="translate(560, 55)">
+              <circle r="19" fill="#F4B853" fill-opacity="0.24" />
+              <circle r="10" fill="#F4B853" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 5 Service Cards in Arch on Desktop / 2-Col on Tablet / Compact Horizontal on Mobile -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-5 items-start" data-gsap="stagger-group">
+
+          <!-- Card 1: Création d'entreprise -->
+          <button
+            type="button"
+            data-gsap="stagger-item"
+            data-service-key="creation"
+            class="arc-card arc-col-outer group"
+            aria-haspopup="dialog"
+          >
+            <span class="arc-card-tag">Lancement</span>
+            <div class="arc-card-photo">
+              <img
+                src="assets/img/service-creation.jpg"
+                alt="Création d'entreprise et accompagnement administratif au Luxembourg"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:mt-3.5 flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-navy-soft transition-colors">
+                Création &amp; Administratif
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                Forme juridique, formalités, autorisations et démarches administratives.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy mt-2.5">
+                <span>Voir le détail</span>
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 2: Comptabilité & Consolidation -->
+          <button
+            type="button"
+            data-gsap="stagger-item"
+            data-service-key="compta"
+            class="arc-card arc-col-mid group"
+            aria-haspopup="dialog"
+          >
+            <span class="arc-card-tag">Lux GAAP</span>
+            <div class="arc-card-photo">
+              <img
+                src="assets/img/hero-entrepreneur.jpg"
+                alt="Comptabilité, consolidation et commissariat aux comptes selon Lux GAAP"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:mt-3.5 flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-navy-soft transition-colors">
+                Comptabilité &amp; Audit
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                Tenue comptable, comptes annuels, consolidation, dépôts eCDF et commissariat.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy mt-2.5">
+                <span>Voir le détail</span>
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 3 (Apex): Fiscalité & TVA -->
+          <button
+            type="button"
+            data-gsap="stagger-item"
+            data-service-key="fiscalite"
+            class="arc-card arc-col-apex is-active group"
+            aria-haspopup="dialog"
+          >
+            <span class="arc-card-tag">Obligations</span>
+            <div class="arc-card-photo">
+              <img
+                src="assets/img/service-fiscalite.jpg"
+                alt="Fiscalité des entreprises, des particuliers et TVA au Luxembourg"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:mt-3.5 flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-navy-soft transition-colors">
+                Fiscalité &amp; TVA
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                Déclarations IRC, ICC, IF, TVA et fiscalité des personnes physiques.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy mt-2.5">
+                <span>Voir le détail</span>
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 4: Reporting & Pilotage -->
+          <button
+            type="button"
+            data-gsap="stagger-item"
+            data-service-key="reporting"
+            class="arc-card arc-col-mid group"
+            aria-haspopup="dialog"
+          >
+            <span class="arc-card-tag">Gouvernance</span>
+            <div class="arc-card-photo">
+              <img
+                src="assets/img/finance-digital.jpg"
+                alt="Reporting financier, budgets de trésorerie et outils de pilotage"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:mt-3.5 flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-navy-soft transition-colors">
+                Reporting &amp; Pilotage
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                Business plans, budgets de trésorerie et tableaux de bord sur mesure.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy mt-2.5">
+                <span>Voir le détail</span>
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 5: Digitalisation & RGPD -->
+          <button
+            type="button"
+            data-gsap="stagger-item"
+            data-service-key="digital"
+            class="arc-card arc-col-outer sm:col-span-2 lg:col-span-1 group"
+            aria-haspopup="dialog"
+          >
+            <span class="arc-card-tag">Conformité</span>
+            <div class="arc-card-photo">
+              <img
+                src="assets/img/service-digital.jpg"
+                alt="Digitalisation des flux et protection des données RGPD"
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="sm:mt-3.5 flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-navy-soft transition-colors">
+                Digitalisation &amp; RGPD
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                Outils numériques, registre RGPD comptable et sécurité documentaire.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy mt-2.5">
+                <span>Voir le détail</span>
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VISION & MISSION -->
+    <section id="vision-mission" class="py-16 sm:py-20 lg:py-24 bg-paper-cool border-y border-slate-200/70">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <div class="lg:col-span-4 space-y-3" data-gsap="reveal">
+            <h2 class="heading-balance text-2xl sm:text-3xl font-bold text-navy leading-tight">
+              Un cap clair pour entreprendre durablement
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Conjuguer conformité luxembourgeoise, clarté de gestion et inclusion économique.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-6" data-gsap="stagger-group">
+            <article data-gsap="stagger-item" class="rounded-lg bg-white border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between">
+              <div class="space-y-4">
+                <span class="inline-flex w-10 h-10 rounded-md bg-paper-cool border border-slate-200 items-center justify-center text-navy">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </span>
+                <h3 class="text-xl font-bold text-navy">Notre vision</h3>
+                <p class="text-ink text-base leading-relaxed">
+                  Un écosystème entrepreneurial luxembourgeois plus inclusif, où chaque projet trouve l'accompagnement qu'il mérite.
+                </p>
+                <p class="text-muted text-sm leading-relaxed">
+                  Des entreprises solides, conformes et digitalisées, portées par des femmes et des hommes d'horizons divers.
+                </p>
+              </div>
+            </article>
+
+            <article data-gsap="stagger-item" class="rounded-lg bg-white border border-slate-200/90 p-7 sm:p-8 flex flex-col justify-between">
+              <div class="space-y-4">
+                <span class="inline-flex w-10 h-10 rounded-md bg-paper-cool border border-slate-200 items-center justify-center text-navy">
+                  <i data-lucide="target" class="w-5 h-5"></i>
+                </span>
+                <h3 class="text-xl font-bold text-navy">Notre mission</h3>
+                <p class="text-ink text-base leading-relaxed">
+                  Sécuriser et simplifier la gestion fiscale, comptable et administrative de nos clients au quotidien.
+                </p>
+                <p class="text-muted text-sm leading-relaxed">
+                  Accompagner chaque étape clé, de la création à la transformation digitale, avec expertise, transparence et proximité.
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MÉTHODE D'ACCOMPAGNEMENT -->
+    <section id="approche" class="py-16 sm:py-20 lg:py-24 bg-white">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <div class="lg:col-span-5 order-2 lg:order-1" data-gsap="reveal">
+            <figure class="editorial-frame">
+              <img
+                data-gsap="photo-scale"
+                src="assets/img/finance-digital.jpg"
+                alt="Planification comptable, ordinateur portable et rapports financiers sur un bureau éclairé"
+                width="1100"
+                height="825"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[4/3] object-cover"
+              />
+            </figure>
+          </div>
+
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-7" data-gsap="reveal">
+            <div class="space-y-3">
+              <h2 class="heading-balance text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight">
+                De la création à la transformation digitale
+              </h2>
+              <p class="text-base text-muted leading-relaxed prose-measure">
+                Chaque mission suit un cadre lisible, adapté au rythme et aux obligations réelles de votre organisation.
+              </p>
+            </div>
+
+            <div class="divide-y divide-slate-200 border-y border-slate-200">
+              <div class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="text-sm font-semibold text-navy shrink-0 sm:w-44">Diagnostic</span>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                  Qualification de votre structure, revue de vos échéances luxembourgeoises et étude d'éligibilité à la tarification préférentielle S.I.S.
+                </p>
+              </div>
+              <div class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="text-sm font-semibold text-navy shrink-0 sm:w-44">Structuration</span>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                  Mise en place du plan comptable Lux GAAP, prise en charge des déclarations fiscales et encadrement RGPD des documents financiers.
+                </p>
+              </div>
+              <div class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="text-sm font-semibold text-navy shrink-0 sm:w-44">Pilotage continu</span>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                  Suivi régulier de la trésorerie, reportings clairs et outils numériques sécurisés pour accompagner votre croissance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PUBLICS CONCERNÉS -->
+    <section id="publics" class="py-16 sm:py-20 lg:py-24 bg-paper-cool border-t border-slate-200/70">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-4 space-y-3" data-gsap="reveal">
+            <h2 class="heading-balance text-2xl sm:text-3xl font-bold text-navy leading-tight">
+              Qui accompagnons-nous au Luxembourg ?
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Nos interventions s'ajustent à la forme juridique, à la taille et aux obligations propres à chaque profil.
+            </p>
+          </div>
+
+          <dl class="lg:col-span-8 divide-y divide-slate-200/90 border-y border-slate-200/90" data-gsap="stagger-group">
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">Sociétés commerciales</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Sàrl, SA, Sàrl-S et PME en phase de constitution, d'exploitation ou de développement.</dd>
+            </div>
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">Sociétés financières</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Comptes annuels Lux GAAP, comptes consolidés, dépôts eCDF et suivi réglementaire.</dd>
+            </div>
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">ASBL, ONG &amp; Fondations</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Tenue comptable associative, transparence budgétaire et reporting aux organes de gouvernance.</dd>
+            </div>
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">Indépendants</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Immatriculation, obligations TVA, déclarations fiscales et visibilité sur la trésorerie.</dd>
+            </div>
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">Porteurs de projets</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Business plan, choix du statut juridique et accès au dispositif de tarification préférentielle S.I.S.</dd>
+            </div>
+            <div data-gsap="stagger-item" class="py-4 sm:py-5 grid sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline">
+              <dt class="sm:col-span-4 font-semibold text-navy text-base">Personnes physiques</dt>
+              <dd class="sm:col-span-8 text-sm sm:text-base text-muted">Déclarations fiscales au Luxembourg pour résidents, non-résidents et revenus locatifs.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TARIFICATION PRÉFÉRENTIELLE S.I.S. -->
+    <section id="tarification" class="py-16 sm:py-20 lg:py-24 bg-navy text-white">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center" data-gsap="reveal">
+          <div class="lg:col-span-7 space-y-4">
+            <h2 class="heading-balance text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
+              Une expertise accessible grâce à la tarification préférentielle S.I.S.
+            </h2>
+            <p class="text-base sm:text-lg text-white/85 leading-relaxed text-justify">
+              Dans le cadre de son Agrément ministériel n° 2026-07, TANGNA IMPACT S.I.S. applique un mécanisme de tarification préférentielle permettant aux entrepreneurs et porteurs de projets répondant à certains critères socio-économiques de bénéficier d'un accompagnement adapté à leurs ressources.
+            </p>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed text-justify">
+              Chaque mission débute par une qualification confidentielle et fait l'objet d'un devis détaillé avant tout engagement.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-center gap-6">
+            <!-- Vector illustration: Équité tarifaire & accompagnement certifié S.I.S. -->
+            <svg
+              viewBox="0 0 280 180"
+              class="w-full max-w-[260px] h-auto"
+              role="img"
+              aria-label="Illustration vectorielle d'un équilibre tarifaire équitable et d'un accompagnement certifié S.I.S."
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Soft solar halo (Tangna = rayon de soleil) -->
+              <circle cx="140" cy="96" r="74" fill="#FFFFFF" fill-opacity="0.06" />
+              <circle cx="140" cy="96" r="54" fill="#F4B853" fill-opacity="0.10" />
+              <path d="M52 146 Q140 12 228 146" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.25" stroke-dasharray="4 4" />
+
+              <!-- Transparent document / quote card in background -->
+              <rect x="64" y="34" width="108" height="122" rx="10" fill="#06174B" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+              <rect x="78" y="50" width="44" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.85" />
+              <rect x="78" y="64" width="76" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.30" />
+              <rect x="78" y="75" width="64" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.30" />
+
+              <!-- Proportional / progressive tier bars symbolizing adapted pricing -->
+              <rect x="78" y="122" width="16" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.35" />
+              <rect x="102" y="110" width="16" height="30" rx="3" fill="#FFFFFF" fill-opacity="0.58" />
+              <rect x="126" y="96" width="16" height="44" rx="3" fill="#F4B853" />
+              <line x1="74" y1="142" x2="156" y2="142" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" />
+
+              <!-- Floating balance / equity symbol card -->
+              <g transform="translate(148, 62)">
+                <rect x="0" y="0" width="78" height="72" rx="10" fill="#163799" stroke="#FFFFFF" stroke-opacity="0.40" stroke-width="1.5" />
+                <!-- Balance scale -->
+                <line x1="39" y1="17" x2="39" y2="52" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <line x1="27" y1="52" x2="51" y2="52" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="26" x2="60" y2="22" stroke="#F4B853" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="39" cy="24" r="3" fill="#F4B853" />
+                <!-- Left pan -->
+                <path d="M18 26 L12 39 H24 Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" />
+                <!-- Right pan -->
+                <path d="M60 22 L54 35 H66 Z" fill="#F4B853" fill-opacity="0.28" stroke="#F4B853" stroke-width="1.4" stroke-linejoin="round" />
+              </g>
+
+              <!-- Certified gold check badge (Agrément S.I.S.) -->
+              <circle cx="176" cy="40" r="18" fill="#F4B853" stroke="#0A2472" stroke-width="3" />
+              <path d="M168.5 40.5 L173.5 45.5 L184 35" stroke="#06174B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Subtle sparkle accents -->
+              <circle cx="52" cy="78" r="2.5" fill="#F4B853" fill-opacity="0.85" />
+              <circle cx="234" cy="116" r="2" fill="#FFFFFF" fill-opacity="0.6" />
+              <circle cx="112" cy="22" r="2" fill="#FFFFFF" fill-opacity="0.5" />
+            </svg>
+
+            <a href="#contact" class="ts-button ts-button--gold">
+              <span>Vérifier mon éligibilité</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INNOVATION SOCIALE (VOIX INVISIBLES™) -->
+    <section id="voix-invisibles" class="py-16 sm:py-20 lg:py-24 bg-white">
+      <div class="page-shell">
+        <div class="rounded-lg overflow-hidden border border-slate-200 bg-paper-warm shadow-sm grid lg:grid-cols-12" data-gsap="reveal">
+
+          <div class="lg:col-span-7 overflow-hidden bg-slate-100">
+            <img
+              data-gsap="photo-scale"
+              src="assets/img/voix-invisibles.jpg"
+              alt="Six femmes entrepreneures d'horizons divers réunies autour du programme d'innovation sociale Voix Invisibles"
+              width="1400"
+              height="788"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full min-h-[240px] object-cover object-top"
+            />
+          </div>
+
+          <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-center space-y-5">
+            <h2 class="heading-balance text-2xl sm:text-3xl font-bold text-navy leading-snug">
+              Voix Invisibles™ : valoriser et transmettre les parcours peu visibles
+            </h2>
+
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Portée par TANGNA IMPACT S.I.S., cette initiative d'innovation sociale ouvre l'espace économique et social à des parcours, des talents et des savoirs sous-représentés au Luxembourg.
+            </p>
+
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              À travers des ateliers dédiés, la démarche méthodologique TTSE et le dialogue interculturel, le programme renforce la cohésion sociale et l'autonomie entrepreneuriale.
+            </p>
+
+            <div class="pt-1">
+              <a href="#contact" data-preselect-need="Voix Invisibles™" class="btn-secondary">
+                <span>Échanger autour de Voix Invisibles™</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: CONTACT & PRÉ-QUALIFICATION (Structured 2-column pole checklist, 6px architectural corners) -->
+    <section id="contact" class="py-16 sm:py-20 lg:py-24 bg-paper-cool border-t border-slate-200/80">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-5 space-y-7" data-gsap="reveal">
+            <div class="space-y-3">
+              <h2 class="heading-balance text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-tight">
+                Passez à l'impact
+              </h2>
+              <p class="text-base text-muted leading-relaxed">
+                Présentez-nous votre structure et vos besoins en quelques clics. Nous vous répondons rapidement pour convenir d'un premier échange confidentiel.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a href="tel:+352621529992" class="flex items-center gap-4 p-3.5 rounded-lg bg-white border border-slate-200/90 hover:border-navy transition-colors group">
+                <span class="w-10 h-10 rounded-md bg-paper-cool text-navy flex items-center justify-center shrink-0 group-hover:bg-navy group-hover:text-white transition-colors">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-muted">Téléphone</p>
+                  <p class="text-sm sm:text-base font-semibold text-ink">+352 621 529 992</p>
+                </div>
+              </a>
+
+              <a href="mailto:contact@tg-impact.lu" class="flex items-center gap-4 p-3.5 rounded-lg bg-white border border-slate-200/90 hover:border-navy transition-colors group">
+                <span class="w-10 h-10 rounded-md bg-paper-cool text-navy flex items-center justify-center shrink-0 group-hover:bg-navy group-hover:text-white transition-colors">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-muted">Email</p>
+                  <p class="text-sm sm:text-base font-semibold text-ink break-all">contact@tg-impact.lu</p>
+                </div>
+              </a>
+
+              <a href="https://www.tg-impact.lu" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-3.5 rounded-lg bg-white border border-slate-200/90 hover:border-navy transition-colors group">
+                <span class="w-10 h-10 rounded-md bg-paper-cool text-navy flex items-center justify-center shrink-0 group-hover:bg-navy group-hover:text-white transition-colors">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-medium text-muted">Site officiel</p>
+                  <p class="text-sm sm:text-base font-semibold text-ink">www.tg-impact.lu</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 space-y-1.5 text-sm text-muted">
+              <p class="font-semibold text-navy">Agrément ministériel n° 2026-07</p>
+              <p>TANGNA IMPACT S.I.S., Grand-Duché de Luxembourg</p>
+              <p class="pt-1">
+                Déjà client ?
+                <a href="http://www.compta.tg-impact.lu/" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold underline underline-offset-4 hover:text-navy-soft">
+                  Accéder à l'espace comptable
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-lg p-6 sm:p-9 shadow-sm" data-gsap="reveal">
+            <form id="impact-contact-form" class="space-y-5" novalidate>
+              <p id="form-error" role="alert" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-md px-4 py-3"></p>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fullName" class="block text-sm font-medium text-ink mb-1.5">Nom et prénom *</label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    required
+                    autocomplete="name"
+                    placeholder="Ex. Marie Dupont"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-medium text-ink mb-1.5">Adresse email *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="Ex. nom@entreprise.lu"
+                    class="field-input"
+                  />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-ink mb-1.5">Téléphone</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                    placeholder="+352 ..."
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="structure" class="block text-sm font-medium text-ink mb-1.5">Votre profil *</label>
+                  <select
+                    id="structure"
+                    name="structure"
+                    required
+                    class="field-input"
+                  >
+                    <option value="">Choisir votre structure</option>
+                    <option value="Porteur de projet / Création">Porteur de projet / Création</option>
+                    <option value="Société commerciale">Société commerciale (Sàrl, SA, Sàrl-S...)</option>
+                    <option value="Société financière">Société financière</option>
+                    <option value="ASBL / ONG / Fondation">ASBL, ONG ou Fondation</option>
+                    <option value="Indépendant">Indépendant</option>
+                    <option value="Personne physique">Personne physique (fiscalité)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Structured 2-Column Checklist Grid for Service Poles (replaces rounded pills) -->
+              <fieldset>
+                <legend class="block text-sm font-medium text-ink mb-2">Pôle(s) concernés par votre demande</legend>
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Création d'entreprise" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Création d'entreprise</span>
+                  </label>
+
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Comptabilité & Consolidation" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Comptabilité &amp; Consolidation</span>
+                  </label>
+
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Fiscalité & TVA" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Fiscalité &amp; TVA</span>
+                  </label>
+
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Reporting & Pilotage" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Reporting &amp; Pilotage</span>
+                  </label>
+
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Digitalisation & RGPD" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Digitalisation &amp; RGPD</span>
+                  </label>
+
+                  <label class="pole-check-tile">
+                    <input type="checkbox" name="needs" value="Voix Invisibles™" class="sr-only" />
+                    <span class="pole-check-box" aria-hidden="true">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="pole-check-label text-sm text-ink">Voix Invisibles™</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="sis-toggle-card flex items-start gap-3.5 p-4 cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="preferential"
+                  name="preferential"
+                  class="mt-1 w-4 h-4 rounded-sm accent-navy shrink-0"
+                />
+                <span class="text-sm text-ink leading-relaxed">
+                  Je souhaite vérifier mon éligibilité au <strong>mécanisme de tarification préférentielle S.I.S.</strong> adapté aux ressources des porteurs de projets et entrepreneurs.
+                </span>
+              </label>
+
+              <div>
+                <label for="message" class="block text-sm font-medium text-ink mb-1.5">Contexte ou précisions</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="3"
+                  placeholder="Décrivez brièvement votre besoin ou vos prochaines échéances..."
+                  class="field-input resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <button type="submit" class="ts-button">
+                  <span>Préparer ma demande</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <p class="text-xs text-muted">
+                  Échange confidentiel | Données protégées (RGPD)
+                </p>
+              </div>
+            </form>
+
+            <div id="form-feedback" tabindex="-1" class="hidden space-y-5 py-3 focus:outline-none">
+              <div class="w-11 h-11 rounded-md bg-paper-cool text-navy flex items-center justify-center">
+                <i data-lucide="mail-check" class="w-6 h-6"></i>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="text-xl font-bold text-navy">Votre brouillon d'email est prêt</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Il ne vous reste plus qu'à l'envoyer depuis votre messagerie vers <strong>contact@tg-impact.lu</strong> pour confirmer votre demande.
+                </p>
+              </div>
+              <p id="feedback-summary" class="text-sm text-ink bg-paper-cool p-4 rounded-md border border-slate-200"></p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a id="feedback-mailto-btn" href="mailto:contact@tg-impact.lu" class="ts-button">
+                  <span>Ouvrir dans ma messagerie</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </a>
+                <button id="feedback-reset-btn" type="button" class="btn-secondary">
+                  Modifier les informations
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SERVICE DETAIL MODAL -->
+  <div
+    id="service-modal"
+    class="service-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div id="service-modal-panel" class="service-modal-panel">
+      <!-- Clean Typographic Header (no thumbnail image) -->
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-7 py-5 border-b border-slate-200/90 bg-white">
+        <div class="space-y-1">
+          <p id="modal-tag" class="text-xs font-semibold tracking-wide text-navy/75"></p>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-navy leading-snug"></h3>
+        </div>
+
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-md border border-slate-200 bg-paper-cool text-muted hover:border-navy hover:text-navy hover:bg-white inline-flex items-center justify-center shrink-0 transition-colors"
+          aria-label="Fermer la fenêtre de détail"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Custom-Styled Scrollable Body -->
+      <div id="modal-scroll-body" class="modal-scroll-body px-5 sm:px-7 py-5 sm:py-6 overflow-y-auto space-y-5">
+        <p id="modal-summary" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+        <div id="modal-sections" class="space-y-5"></div>
+        <div id="modal-note" class="hidden rounded-md bg-paper-warm border border-slate-200 p-4 text-xs sm:text-sm text-ink leading-relaxed"></div>
+      </div>
+
+      <!-- Footer with Icon Pole Switchers & Direct Pre-selection CTA -->
+      <div class="px-5 sm:px-7 py-4 border-t border-slate-200/90 bg-paper-cool flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button
+            id="modal-prev-btn"
+            type="button"
+            class="modal-nav-icon-btn"
+            aria-label="Pôle précédent"
+            title="Pôle précédent"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button
+            id="modal-next-btn"
+            type="button"
+            class="modal-nav-icon-btn"
+            aria-label="Pôle suivant"
+            title="Pôle suivant"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <button id="modal-select-btn" type="button" class="ts-button">
+          <span>Choisir ce pôle dans ma demande</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Framed Rounded Footer Card -->
+  <footer class="footer-frame-outer">
+    <div class="footer-card">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Brand & Quick Email Entry -->
+          <div class="lg:col-span-5 max-w-sm space-y-5">
+            <a href="#accueil" class="inline-flex items-center gap-3.5 group" aria-label="TANGNA IMPACT S.I.S., retour en haut">
+              <span class="w-11 h-11 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <img src="assets/img/logo-tangna.png" alt="Logo Tangna Impact S.I.S." width="38" height="32" class="w-full h-full object-contain" />
+              </span>
+              <span class="flex flex-col leading-tight">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">TANGNA IMPACT</span>
+                <span class="text-xs font-medium text-gold">S.I.S. · Luxembourg</span>
+              </span>
+            </a>
+
+            <p class="text-sm sm:text-[0.94rem] text-white/70 leading-relaxed">
+              Un premier échange confidentiel sur votre comptabilité, votre fiscalité ou votre éligibilité au dispositif S.I.S.
+            </p>
+
+            <form id="footer-email-form" class="footer-email-box" novalidate>
+              <label for="footer-quick-email" class="sr-only">Votre adresse e-mail</label>
+              <input
+                type="email"
+                id="footer-quick-email"
+                name="email"
+                autocomplete="email"
+                placeholder="Votre adresse e-mail"
+                class="footer-email-input"
+              />
+              <button
+                type="submit"
+                class="footer-email-submit"
+                aria-label="Démarrer ma demande avec cette adresse e-mail"
+                title="Démarrer ma demande"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 3 Navigation & Contact Columns -->
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10 lg:pl-6">
+            <div>
+              <h2 class="footer-col-heading">Expertises</h2>
+              <ul class="footer-link-list">
+                <li><a href="#services" data-footer-pole="creation">Création &amp; Statuts</a></li>
+                <li><a href="#services" data-footer-pole="compta">Comptabilité Lux GAAP</a></li>
+                <li><a href="#services" data-footer-pole="fiscalite">Fiscalité &amp; TVA</a></li>
+                <li><a href="#services" data-footer-pole="digital">Digitalisation &amp; RGPD</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="footer-col-heading">Le cabinet</h2>
+              <ul class="footer-link-list">
+                <li><a href="#pourquoi">À propos</a></li>
+                <li><a href="#tarification">Tarification S.I.S.</a></li>
+                <li><a href="#voix-invisibles">Voix Invisibles™</a></li>
+                <li><a href="http://www.compta.tg-impact.lu/" target="_blank" rel="noopener noreferrer">Espace comptable</a></li>
+              </ul>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <h2 class="footer-col-heading">Nous joindre</h2>
+              <ul class="footer-link-list">
+                <li><a href="tel:+352621529992">+352 621 529 992</a></li>
+                <li><a href="mailto:contact@tg-impact.lu">contact@tg-impact.lu</a></li>
+                <li><a href="https://www.tg-impact.lu" target="_blank" rel="noopener noreferrer">www.tg-impact.lu</a></li>
+                <li><a href="#contact">Prendre contact</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="mt-12 sm:mt-16 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/60">
+          <p>© 2026 TANGNA IMPACT S.I.S. · Agrément ministériel n° 2026-07</p>
+          <p>Grand-Duché de Luxembourg</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>
