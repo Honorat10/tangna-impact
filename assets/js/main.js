@@ -418,7 +418,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Crisp GSAP + ScrollTrigger editorial animations
+  // 7. Reliable IntersectionObserver Scroll Reveal
+  const revealElements = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
+  if (revealElements.length) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealElements.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const siblings = entry.target.parentElement
+                ? Array.from(entry.target.parentElement.querySelectorAll('[data-scroll-reveal]'))
+                : [];
+              const idx = Math.max(0, siblings.indexOf(entry.target));
+              entry.target.style.transitionDelay = `${idx * 140}ms`;
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    }
+  }
+
+  // 8. Crisp GSAP + ScrollTrigger editorial animations
   if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
