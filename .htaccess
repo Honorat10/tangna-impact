@@ -1,0 +1,15 @@
+# TANGNA IMPACT S.I.S. | Protection serveur Apache (LWS)
+
+# Empêcher le listage des répertoires
+Options -Indexes
+
+# Bloquer l'accès direct aux fichiers de configuration et fichiers cachés
+<FilesMatch "^(config(\.example)?\.php|\.env.*|\.gitignore|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+
+# Bloquer l'accès direct aux fichiers PHP internes de la librairie PHPMailer
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^lib/ - [F,L]
+</IfModule>

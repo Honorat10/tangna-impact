@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de protection des données (RGPD) | TANGNA IMPACT S.I.S.</title>
+  <meta name="description" content="Politique et notice d'information sur la protection des données personnelles (RGPD) de Tangna Impact Sàrl-S SIS au Luxembourg (Version 1, 29 décembre 2026)." />
+
+  <!-- Geometric sans font matching the brand identity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A2472',
+              deep: '#06174B',
+              soft: '#163799',
+            },
+            gold: {
+              DEFAULT: '#F4B853',
+              hover: '#F7C670',
+              subtle: '#FDF4E3',
+            },
+            paper: {
+              DEFAULT: '#FFFFFF',
+              cool: '#F6F8FC',
+              warm: '#FAF7F0',
+            },
+            ink: '#0F172A',
+            muted: '#475569',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/img/logo-tangna.png" />
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-navy selection:text-white">
+
+  <!-- Skip link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-navy focus:text-white focus:px-4 focus:py-2.5 focus:rounded-md focus:font-semibold">
+    Aller au contenu principal
+  </a>
+
+  <!-- Header (sticky crisp white bar matching scrolled index.html) -->
+  <header id="site-header" class="site-header is-scrolled">
+    <div class="header-inner">
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group" aria-label="TANGNA IMPACT S.I.S., Accueil">
+        <span class="brand-mark-wrap transition-transform duration-200 group-hover:scale-105">
+          <img
+            src="assets/img/logo-tangna.png"
+            alt="Logo éléphant Tangna Impact S.I.S."
+            width="36"
+            height="30"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="brand-title font-bold tracking-tight text-base transition-colors">TANGNA IMPACT</span>
+          <span class="brand-sub text-[0.72rem] font-medium transition-colors">S.I.S. | Luxembourg</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-7">
+        <a href="index.html#pourquoi" class="nav-link">À propos</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#tarification" class="nav-link">Tarification S.I.S.</a>
+        <a href="index.html#voix-invisibles" class="nav-link">Voix Invisibles™</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-5">
+        <a href="index.html#contact" class="header-cta">Passez à l'impact</a>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="mobile-toggle lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Ouvrir le menu"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-xl">
+      <nav aria-label="Navigation mobile" class="page-shell py-5 flex flex-col gap-1">
+        <a href="index.html#pourquoi" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">À propos</a>
+        <a href="index.html#services" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Services</a>
+        <a href="index.html#tarification" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Tarification S.I.S.</a>
+        <a href="index.html#voix-invisibles" class="px-3 py-2.5 rounded-md font-medium text-ink hover:bg-paper-cool hover:text-navy transition-colors">Voix Invisibles™</a>
+        <div class="pt-3 mt-2 border-t border-slate-100">
+          <a href="index.html#contact" class="ts-button w-full">Passez à l'impact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="pt-20">
+
+    <!-- Compact Editorial Navy Banner -->
+    <section class="hero-frame-outer">
+      <div class="rounded-xl bg-navy text-white px-6 sm:px-10 py-12 sm:py-16 relative overflow-hidden">
+        <div class="page-shell relative z-10 max-w-4xl">
+          <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white/80 hover:text-gold transition-colors mb-5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Retour à l'accueil</span>
+          </a>
+
+          <p class="text-gold text-xs sm:text-sm font-semibold tracking-wide mb-2">
+            Politique et notice d’information · Version 1, 29 décembre 2026
+          </p>
+          <h1 class="heading-balance text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            Politique de protection des données
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+            Information des clients, prospects et autres personnes concernées (articles 13 et 14 du Règlement Général sur la Protection des Données, RGPD).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Document Layout -->
+    <section class="py-12 sm:py-16 lg:py-20 bg-paper-cool">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Sticky Table of Contents -->
+          <aside class="lg:col-span-3 lg:sticky lg:top-24">
+            <nav aria-label="Sommaire de la politique RGPD" class="rounded-lg bg-white border border-slate-200/90 p-5 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">Sommaire</p>
+              <ol class="space-y-2 text-sm">
+                <li><a href="#sec-1" class="block text-ink hover:text-navy transition-colors py-0.5">1. Responsable et contact</a></li>
+                <li><a href="#sec-2" class="block text-ink hover:text-navy transition-colors py-0.5">2. Données et finalités</a></li>
+                <li><a href="#sec-3" class="block text-ink hover:text-navy transition-colors py-0.5">3. Données indirectes</a></li>
+                <li><a href="#sec-4" class="block text-ink hover:text-navy transition-colors py-0.5">4. Destinataires et outils</a></li>
+                <li><a href="#sec-5" class="block text-ink hover:text-navy transition-colors py-0.5">5. Conservation et sécurité</a></li>
+                <li><a href="#sec-6" class="block text-ink hover:text-navy transition-colors py-0.5">6. Droits et réclamation</a></li>
+                <li><a href="#sec-7" class="block text-ink hover:text-navy transition-colors py-0.5">7. Violations de données</a></li>
+                <li><a href="#sec-8" class="block text-ink hover:text-navy transition-colors py-0.5">8. Références et mise à jour</a></li>
+              </ol>
+            </nav>
+          </aside>
+
+          <!-- Document Body -->
+          <div class="lg:col-span-9 space-y-8">
+
+            <!-- Intro Card -->
+            <div class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+              <p class="text-sm sm:text-base text-ink leading-relaxed text-justify">
+                Tangna Impact Sàrl‑S SIS traite des données personnelles pour répondre aux demandes, conclure et réaliser des missions, respecter ses obligations légales et gérer ses activités. Cette notice explique quelles données peuvent être traitées, comment elles sont obtenues, à quelles fins, sur quelle base, à qui elles peuvent être communiquées et combien de temps elles sont conservées. Elle est remise ou rendue accessible au moment requis par les articles 13 ou 14 du RGPD.
+              </p>
+            </div>
+
+            <!-- Section 1 -->
+            <article id="sec-1" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                1. Responsable et contact
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                <strong class="text-ink">Responsable du traitement :</strong> Tangna Impact Sàrl‑S SIS, 3, rue du Fort Wedell, L‑2718 Luxembourg ; e‑mail :
+                <a href="mailto:contact@tg-impact.lu" class="text-navy font-medium underline underline-offset-4 hover:text-navy-soft">contact@tg-impact.lu</a> ;
+                téléphone :
+                <a href="tel:+352621529992" class="text-navy font-medium underline underline-offset-4 hover:text-navy-soft">+352 621 529 992</a>.
+                Aucun DPO n’est actuellement désigné. La nécessité d’en désigner un est examinée selon les critères de l’article 37 du RGPD.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Tangna Impact détermine son rôle traitement par traitement selon les finalités et moyens réellement décidés. Elle est responsable du traitement lorsqu’elle détermine ces finalités et moyens. Si, pour une opération, elle traite des données exclusivement pour le compte d’un client et selon ses instructions, elle agit comme sous-traitant et le client est responsable ; le contrat et l’accord de l’article 28 précisent alors les rôles et informations applicables.
+              </p>
+            </article>
+
+            <!-- Section 2 -->
+            <article id="sec-2" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                2. Données, collecte et finalités par activité
+              </h2>
+
+              <!-- A -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">A. Demandes et préparation d’une relation</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Identité, coordonnées, contenu de la demande, échanges, informations professionnelles et éléments nécessaires pour comprendre la mission.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Directement auprès de la personne par e‑mail, téléphone, formulaire ou rendez‑vous ; parfois auprès de son représentant avec mandat.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Répondre, vérifier si Tangna Impact peut intervenir, préparer une proposition et organiser l’entrée en relation.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Mesures précontractuelles à la demande de la personne (art. 6(1)(b)) ; intérêts légitimes à gérer les demandes professionnelles (art. 6(1)(f)).</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Gérance ; outils de communication utilisés. Si la demande n’aboutit pas, suppression selon le critère indiqué à la politique de conservation.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">Suppression lorsque la demande est close et qu’aucune relation, réclamation ou obligation ne justifie de garder les éléments ; échéance revue selon le cas.</dd></div>
+                </dl>
+              </div>
+
+              <!-- B -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">B. Identification et vigilance LBC‑FT</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Identité, coordonnées, date et lieu de naissance, nationalité, pièce d’identité, qualité et pouvoirs ; selon le cas, informations de bénéficiaire effectif, PPE, sanctions, origine des fonds et résultats/justificatifs des contrôles.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Auprès du client ou représentant ; auprès de registres, documents officiels, sources publiques ou outils de vérification lorsque la loi et le contrôle le permettent. Les catégories exactes dépendent du dossier.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Identifier et vérifier le client et les personnes pertinentes, évaluer le risque et appliquer les mesures de vigilance et de suivi requises.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Obligation légale (art. 6(1)(c) RGPD et loi luxembourgeoise modifiée du 12 novembre 2004 relative à la LBC‑FT) ; conditions spécifiques applicables aux données de l’article 10 le cas échéant.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Gérance ; autorités compétentes et personnes/organismes habilités par la loi.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">En principe, cinq ans après la fin de la relation d’affaires ou l’opération occasionnelle, sous réserve des prolongations légales applicables ; suppression ensuite sauf autre obligation.</dd></div>
+                </dl>
+              </div>
+
+              <!-- C -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">C. Contrat, mandat et gestion du client</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Identité et contacts, contrat/lettre de mission, mandat, pouvoirs, instructions, correspondance, pièces nécessaires à l’organisation et à la preuve de la mission.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Directement auprès du client/représentant ; parfois auprès d’un confrère, d’une administration ou d’un autre tiers lorsque la personne l’a autorisé ou qu’un fondement légal s’applique.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Conclure, organiser, exécuter et documenter la relation professionnelle ; traiter réclamations et défendre des droits.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Mesures précontractuelles ou exécution du contrat (art. 6(1)(b)) ; obligation légale (art. 6(1)(c)) ; intérêts légitimes de preuve et défense de droits (art. 6(1)(f)).</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Gérance ; client ; autorités, conseils ou destinataires explicitement mandatés lorsque nécessaire.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">Pendant la relation puis selon les délais légaux applicables et le temps nécessaire à la constatation, l’exercice ou la défense de droits ; documents comptables concernés selon leur délai légal.</dd></div>
+                </dl>
+              </div>
+
+              <!-- D -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">D. Missions comptables, fiscales, TVA et administratives</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Selon la mission : identifiants, revenus, dépenses, factures, paiements, relevés, données fiscales et TVA, situation familiale utile, informations sociales, pièces de dossier et échanges avec l’organisme concerné.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Principalement auprès du client ou de son représentant ; aussi auprès des administrations, banques ou organismes visés, à partir de documents transmis ou de réponses obtenues avec mandat/fondement approprié.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Effectuer les travaux convenus, préparer ou transmettre les déclarations, suivre les démarches demandées et conserver les preuves utiles.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Exécution du contrat/mandat et mesures précontractuelles (art. 6(1)(b)) ; obligations légales propres à Tangna Impact (art. 6(1)(c)) ; une autre base est précisée lorsqu’elle est pertinente.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Client ; administration/banque/organisme concerné dans les limites du mandat ; gérance ; destinataires légalement habilités.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">Selon la catégorie de documents, la politique de conservation et les obligations légales applicables. Les documents comptables soumis à conservation légale sont conservés selon le délai légal concerné ; les autres pièces sont réexaminées à la clôture de la mission.</dd></div>
+                </dl>
+              </div>
+
+              <!-- E -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">E. Paie et obligations sociales, si cette mission est convenue</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Données d’identité, emploi, rémunération, temps de travail, coordonnées bancaires et données sociales/fiscales nécessaires des salariés du client.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Auprès du client employeur ou de son interlocuteur habilité ; éventuellement auprès des organismes compétents selon les instructions et le mandat.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Préparer les éléments de paie ou déclarations sociales expressément inclus dans la mission.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Contrat/mandat et obligations légales applicables ; la base de l’employeur et le rôle de Tangna Impact sont documentés selon les opérations.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Client employeur ; CCSS, administrations, banque ou destinataire concerné si prévu par la mission.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">Selon les obligations légales de l’employeur, les documents concernés et la durée contractuelle ; restitution/suppression à la fin de la mission lorsqu’aucune conservation n’est requise.</dd></div>
+                </dl>
+              </div>
+
+              <!-- F -->
+              <div class="rounded-md bg-paper-cool border border-slate-200/80 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy">F. Facturation et gestion propre de Tangna Impact</h3>
+                <dl class="space-y-2.5 text-sm text-muted leading-relaxed">
+                  <div><dt class="font-semibold text-ink inline">Données : </dt><dd class="inline">Coordonnées professionnelles, contrats, factures, paiements, données comptables et justificatifs.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Collecte : </dt><dd class="inline">Auprès du client, fournisseur, prestataire ou partenaire et de la banque ; via les pièces et échanges reçus.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Finalité : </dt><dd class="inline">Émettre et suivre les factures, encaisser, tenir la comptabilité et justifier les opérations de Tangna Impact.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Base juridique : </dt><dd class="inline">Exécution du contrat (art. 6(1)(b)) ; obligations légales comptables et fiscales (art. 6(1)(c)) ; intérêts légitimes de gestion et de preuve (art. 6(1)(f)).</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Destinataires : </dt><dd class="inline">Client/fournisseur concerné ; banque ; administrations ; conseils autorisés.</dd></div>
+                  <div><dt class="font-semibold text-ink inline">Conservation / archivage : </dt><dd class="inline">Selon les délais légaux comptables et fiscaux ; les documents concernés sont conservés dix ans à compter de la clôture de l’exercice lorsque l’article 16 du Code de commerce s’applique.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- Section 3 -->
+            <article id="sec-3" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                3. Données indirectes, caractère nécessaire et décisions
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Lorsque les données ne sont pas obtenues directement auprès de la personne, elles proviennent notamment du client qui agit comme représentant, d’un mandataire, d’un registre, d’une administration, d’une banque ou de pièces transmises dans le dossier. Les catégories concernées sont celles indiquées dans la section 2 pour l’activité en cause. L’information est fournie dans le délai de l’article 14, sous réserve des exceptions prévues par le RGPD.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Certaines données sont nécessaires pour conclure ou exécuter une mission ou respecter la loi, notamment pour l’identification LBC‑FT. La personne peut choisir de ne pas les fournir, mais Tangna Impact peut alors ne pas être en mesure d’accepter ou de poursuivre la mission ou d’accomplir les contrôles requis. Les données facultatives sont indiquées comme telles au moment de la collecte. À la date de cette version, Tangna Impact n’utilise pas de décision exclusivement automatisée produisant des effets juridiques ou similaires.
+              </p>
+            </article>
+
+            <!-- Section 4 -->
+            <article id="sec-4" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                4. Destinataires, outils et transferts
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Les données sont accessibles à la gérance et ne sont communiquées qu’au client, à ses représentants, aux autorités ou organismes compétents et aux prestataires nécessaires, dans la mesure requise par la mission, le mandat ou la loi. Dolibarr est l’outil de comptabilité utilisé. LWS héberge le site web. Aucun transfert hors EEE et aucun sous-traitant ultérieur ne sont actuellement déclarés.
+              </p>
+            </article>
+
+            <!-- Section 5 -->
+            <article id="sec-5" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                5. Conservation, archivage et sécurité
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Les données numériques sont actuellement conservées sur l’ordinateur professionnel utilisé par la gérante et les pièces papier sont classées dans des classeurs. L’accès courant est réservé à la gérante. Les durées et points de départ sont détaillés par catégorie dans la politique de conservation. À l’échéance, les données sont supprimées ou détruites de manière sécurisée, sauf obligation légale, contentieux, contrôle ou gel documenté. Les éléments archivés pour obligation légale ou défense de droits sont isolés de l’usage courant et accessibles uniquement si nécessaire.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Tangna Impact applique des mesures adaptées aux risques, notamment limitation des accès, protection des comptes et appareils, transmission prudente, protection des pièces papier, sauvegardes et suppression sécurisée. Les mesures techniques concrètement activées sont revues et documentées par la gérance.
+              </p>
+            </article>
+
+            <!-- Section 6 -->
+            <article id="sec-6" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                6. Droits et réclamation
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Selon les conditions et limites du RGPD, la personne peut demander l’accès à ses données, leur rectification, leur effacement, la limitation du traitement, s’opposer à certains traitements et exercer la portabilité lorsque celle-ci s’applique. Elle peut retirer un consentement lorsque le traitement repose sur celui-ci, sans affecter la licéité antérieure. Les demandes sont adressées à
+                <a href="mailto:contact@tg-impact.lu" class="text-navy font-medium underline underline-offset-4 hover:text-navy-soft">contact@tg-impact.lu</a> ;
+                Tangna Impact répond en principe dans un mois, délai qui peut être prolongé dans les conditions légales.
+              </p>
+              <div class="rounded-md bg-paper-warm border border-slate-200 p-4 text-sm text-ink leading-relaxed">
+                <strong>Autorité de contrôle :</strong> Une réclamation peut être déposée auprès de la <strong>CNPD</strong>, 15, boulevard du Jazz, L‑4370 Belvaux, via
+                <a href="https://cnpd.public.lu" target="_blank" rel="noopener noreferrer" class="text-navy font-semibold underline underline-offset-4 hover:text-navy-soft">cnpd.public.lu</a>.
+              </div>
+            </article>
+
+            <!-- Section 7 -->
+            <article id="sec-7" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                7. Violations de données
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Toute personne concernée, client, partenaire ou autre personne qui constate ou soupçonne une perte, une divulgation, une altération ou un accès non autorisé à des données peut le signaler sans délai à <strong class="text-ink">Betty IRUNT Tangna</strong>, gérante unique de Tangna Impact, par téléphone au
+                <a href="tel:+352621529992" class="text-navy font-medium underline underline-offset-4 hover:text-navy-soft">+352 621 529 992</a>
+                ou par e‑mail à
+                <a href="mailto:contact@tg-impact.lu" class="text-navy font-medium underline underline-offset-4 hover:text-navy-soft">contact@tg-impact.lu</a>.
+                La gérante évalue et contient l’incident, puis consigne les faits, les catégories de données, les personnes touchées, les conséquences probables et les mesures prises. Si la violation est susceptible d’engendrer un risque pour les droits et libertés, Tangna Impact la notifie à la CNPD sans retard indu et, si possible, dans les 72 heures après en avoir pris connaissance. Si le risque est élevé, les personnes concernées sont informées dans les meilleurs délais, sauf exception prévue par le RGPD. Toute violation est documentée.
+              </p>
+            </article>
+
+            <!-- Section 8 -->
+            <article id="sec-8" class="rounded-lg bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-4 scroll-mt-24">
+              <h2 class="text-xl sm:text-2xl font-bold text-navy leading-snug">
+                8. Références et mise à jour
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed text-justify">
+                Cette information est établie sur la base des traitements actuellement identifiés. Elle est actualisée si les missions, données, outils, destinataires, durées ou transferts évoluent.
+              </p>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                <strong class="text-ink">Références :</strong> RGPD, articles 5, 6, 12 à 14, 15 à 22, 24, 28, 30, 32 à 35, 37 et 44 à 49 ; indications de la CNPD sur le droit à l’information et la transparence.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Framed Rounded Footer Card -->
+  <footer class="footer-frame-outer">
+    <div class="footer-card">
+      <div class="page-shell">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <div class="lg:col-span-5 max-w-sm space-y-5">
+            <a href="index.html" class="inline-flex items-center gap-3.5 group" aria-label="TANGNA IMPACT S.I.S., retour à l'accueil">
+              <span class="w-11 h-11 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <img src="assets/img/logo-tangna.png" alt="Logo Tangna Impact S.I.S." width="38" height="32" class="w-full h-full object-contain" />
+              </span>
+              <span class="flex flex-col leading-tight">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">TANGNA IMPACT</span>
+                <span class="text-xs font-medium text-gold">S.I.S. · Luxembourg</span>
+              </span>
+            </a>
+
+            <p class="text-sm sm:text-[0.94rem] text-white/70 leading-relaxed">
+              Un premier échange confidentiel sur votre comptabilité, votre fiscalité ou votre éligibilité au dispositif S.I.S.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10 lg:pl-6">
+            <div>
+              <h2 class="footer-col-heading">Expertises</h2>
+              <ul class="footer-link-list">
+                <li><a href="index.html#services">Création &amp; Statuts</a></li>
+                <li><a href="index.html#services">Comptabilité Lux GAAP</a></li>
+                <li><a href="index.html#services">Fiscalité &amp; TVA</a></li>
+                <li><a href="index.html#services">Digitalisation &amp; RGPD</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="footer-col-heading">Le cabinet</h2>
+              <ul class="footer-link-list">
+                <li><a href="index.html#pourquoi">À propos</a></li>
+                <li><a href="index.html#tarification">Tarification S.I.S.</a></li>
+                <li><a href="index.html#voix-invisibles">Voix Invisibles™</a></li>
+                <li><a href="rgpd.html" class="text-gold">Protection des données</a></li>
+                <li><a href="http://www.compta.tg-impact.lu/" target="_blank" rel="noopener noreferrer">Espace comptable</a></li>
+              </ul>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <h2 class="footer-col-heading">Nous joindre</h2>
+              <ul class="footer-link-list">
+                <li><a href="tel:+352621529992">+352 621 529 992</a></li>
+                <li><a href="mailto:contact@tg-impact.lu">contact@tg-impact.lu</a></li>
+                <li><a href="https://www.tg-impact.lu" target="_blank" rel="noopener noreferrer">www.tg-impact.lu</a></li>
+                <li><a href="index.html#contact">Prendre contact</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-12 sm:mt-16 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/60">
+          <p>© 2026 TANGNA IMPACT S.I.S. · Agrément ministériel n° 2026-07</p>
+          <p>
+            Powered by
+            <a
+              href="https://cyritech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/85 hover:text-gold underline underline-offset-4 transition-colors font-medium"
+            >
+              Cyritech Cloud Security &amp; Loans
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      if (!menuBtn || !mobileMenu) return;
+      const setOpen = (open) => {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenu.classList.toggle('hidden', !open);
+        if (openIcon && closeIcon) {
+          openIcon.classList.toggle('hidden', open);
+          closeIcon.classList.toggle('hidden', !open);
+        }
+      };
+      menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+      mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    });
+  </script>
+</body>
+</html>

@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalSelectBtn.addEventListener('click', () => {
       const data = SERVICES_DATA[currentModalKey];
       if (data) {
-        const checkbox = document.querySelector(`input[name="needs"][value="${data.formValue}"]`);
+        const checkbox = document.querySelector(`input[name="needs[]"][value="${data.formValue}"]`);
         if (checkbox) checkbox.checked = true;
       }
       closeServiceModal(false);
@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-preselect-need]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const value = btn.getAttribute('data-preselect-need');
-      const checkbox = document.querySelector(`input[name="needs"][value="${value}"]`);
+      const checkbox = document.querySelector(`input[name="needs[]"][value="${value}"]`);
       if (checkbox) {
         checkbox.checked = true;
       }
@@ -506,16 +506,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. Contact & Pre-qualification Form handling (Zero em-dashes)
+  // 9. Contact & Pre-qualification Form handling (PHP SMTP + Anti-spam + Turnstile)
   const form = document.getElementById('impact-contact-form');
   const formError = document.getElementById('form-error');
   const formFeedback = document.getElementById('form-feedback');
   const feedbackSummary = document.getElementById('feedback-summary');
-  const mailtoBtn = document.getElementById('feedback-mailto-btn');
   const resetBtn = document.getElementById('feedback-reset-btn');
+  const submitBtn = document.getElementById('form-submit-btn');
+  const submitLabel = document.getElementById('form-submit-label');
+  const formTsInput = document.getElementById('form_ts');
+  const turnstileWidget = document.getElementById('turnstile-widget');
 
-  if (form && formFeedback && feedbackSummary && mailtoBtn) {
-    form.addEventListener('submit', (e) => {
+  const stampFormTime = () => {
+    if (formTsInput) {
+      formTsInput.value = String(Math.floor(Date.now() / 1000));
+    }
+  };
+  stampFormTime();
+
+  const showError = (msg) => {
+    if (!formError) return;
+    formError.textContent = msg;
+    formError.classList.remove('hidden');
+  };
+
+  if (form && formFeedback && feedbackSummary) {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const fullNameEl = form.querySelector('#fullName');
@@ -524,11 +540,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const fullName = fullNameEl.value.trim();
       const email = emailEl.value.trim();
-      const phone = form.querySelector('#phone').value.trim();
       const structure = structureEl.value;
       const preferential = form.querySelector('#preferential').checked;
-      const message = form.querySelector('#message').value.trim();
-      const selectedNeeds = Array.from(form.querySelectorAll('input[name="needs"]:checked')).map(
+      const selectedNeeds = Array.from(form.querySelectorAll('input[name="needs[]"]:checked')).map(
         (el) => el.value
       );
 
@@ -551,12 +565,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (missing.length > 0) {
-        if (formError) {
-          formError.textContent = `Merci de renseigner ${missing.join(', ')}.`;
-          formError.classList.remove('hidden');
-        }
+        showError(`Merci de renseigner ${missing.join(', ')}.`);
         const firstInvalid = !fullName ? fullNameEl : (!email || !email.includes('@')) ? emailEl : structureEl;
         firstInvalid.focus();
+        return;
+      }
+
+      // Check Turnstile token if a real site key is configured
+      const siteKey = turnstileWidget ? (turnstileWidget.getAttribute('data-sitekey') || '') : '';
+      const turnstileActive = siteKey && !siteKey.startsWith('REMPLACER_');
+      const turnstileResponse = form.querySelector('input[name="cf-turnstile-response"]');
+      if (turnstileActive && (!turnstileResponse || !turnstileResponse.value.trim())) {
+        showError('Merci de valider la vérification anti-robot Cloudflare avant d’envoyer votre demande.');
         return;
       }
 
@@ -564,44 +584,75 @@ document.addEventListener('DOMContentLoaded', () => {
         formError.classList.add('hidden');
       }
 
-      const needsText = selectedNeeds.length > 0 ? selectedNeeds.join(', ') : 'À préciser ensemble';
-      const sisText = preferential
-        ? 'Oui, souhaite vérifier son éligibilité au mécanisme de tarification préférentielle S.I.S.'
-        : 'Tarification standard sur devis';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+      }
+      if (submitLabel) {
+        submitLabel.textContent = 'Envoi en cours...';
+      }
 
-      const subject = encodeURIComponent(
-        `Demande d'accompagnement : ${fullName} (${structure})`
-      );
-      const bodyLines = [
-        'Bonjour l’équipe TANGNA IMPACT S.I.S.,',
-        '',
-        `Nom / Prénom : ${fullName}`,
-        `Email : ${email}`,
-        phone ? `Téléphone : ${phone}` : null,
-        `Type de structure : ${structure}`,
-        `Pôles concernés : ${needsText}`,
-        `Tarification préférentielle S.I.S. : ${sisText}`,
-        '',
-        'Précisions sur le projet ou le besoin :',
-        message || '(Aucune précision complémentaire)',
-      ].filter((line) => line !== null);
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.getAttribute('action') || 'contact.php', {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
 
-      mailtoBtn.href = `mailto:contact@tg-impact.lu?subject=${subject}&body=${encodeURIComponent(
-        bodyLines.join('\n')
-      )}`;
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
 
-      feedbackSummary.textContent = `${fullName} | ${structure} | ${needsText}${
-        preferential ? ' | Demande tarification préférentielle S.I.S.' : ''
-      }`;
+        if (!response.ok || !payload || !payload.ok) {
+          const errMsg =
+            (payload && payload.error) ||
+            "Impossible d'envoyer votre demande pour le moment. Vous pouvez écrire directement à contact@tg-impact.lu.";
+          showError(errMsg);
+          if (window.turnstile && typeof window.turnstile.reset === 'function') {
+            window.turnstile.reset();
+          }
+          return;
+        }
 
-      form.classList.add('hidden');
-      formFeedback.classList.remove('hidden');
-      formFeedback.focus();
+        const needsText = selectedNeeds.length > 0 ? selectedNeeds.join(', ') : 'À préciser ensemble';
+        feedbackSummary.textContent =
+          payload.summary ||
+          `${fullName} | ${structure} | ${needsText}${
+            preferential ? ' | Demande tarification préférentielle S.I.S.' : ''
+          }`;
+
+        form.classList.add('hidden');
+        formFeedback.classList.remove('hidden');
+        formFeedback.focus();
+      } catch {
+        showError(
+          "Connexion au serveur impossible. Merci de réessayer ou d'écrire directement à contact@tg-impact.lu."
+        );
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+        }
+        if (submitLabel) {
+          submitLabel.textContent = 'Envoyer ma demande';
+        }
+      }
     });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        stampFormTime();
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
         formFeedback.classList.add('hidden');
         form.classList.remove('hidden');
         form.querySelector('#fullName').focus();

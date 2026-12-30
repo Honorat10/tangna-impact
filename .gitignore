@@ -5,3 +5,5 @@ skills-lock.json
 Thumbs.db
 .env
 .env.*
+config.php
+*.log

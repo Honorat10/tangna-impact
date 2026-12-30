@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TANGNA IMPACT S.I.S. — Editorial Web System
+   TANGNA IMPACT S.I.S. | Editorial Web System
    ========================================================================== */
 
 :root {
@@ -16,10 +16,10 @@
   --muted: #475569;
   --line: #E2E8F0;
   --line-strong: #CBD5E1;
-  --radius-xs: 0.25rem;      /* 4px — checkbox squares */
-  --radius-control: 0.375rem;/* 6px — inputs, buttons, pole tiles */
-  --radius-card: 0.5rem;     /* 8px — cards, modal, photo frames */
-  --radius-hero: 0.75rem;    /* 12px — outer framed hero */
+  --radius-xs: 0.25rem;      /* 4px: checkbox squares */
+  --radius-control: 0.375rem;/* 6px: inputs, buttons, pole tiles */
+  --radius-card: 0.5rem;     /* 8px: cards, modal, photo frames */
+  --radius-hero: 0.75rem;    /* 12px: outer framed hero */
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
 }
 
