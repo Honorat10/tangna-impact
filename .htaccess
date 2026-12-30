@@ -8,8 +8,9 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-# Bloquer l'accès direct aux fichiers PHP internes de la librairie PHPMailer
+# Bloquer l'accès direct au dossier .git et aux fichiers PHP internes de PHPMailer
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^\.git - [F,L]
   RewriteRule ^lib/ - [F,L]
 </IfModule>
